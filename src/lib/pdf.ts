@@ -14,7 +14,12 @@ export interface PrintOptions {
  * Locally this uses the installed Google Chrome; in CI, Playwright's own Chromium.
  */
 export async function printPdf(html: string, outPath: string, options: PrintOptions = {}) {
-  const browser = await chromium.launch(process.env.CI ? {} : { channel: "chrome" });
+  const browser = await chromium.launch({
+    channel: process.env.CI ? undefined : "chrome",
+    // Linux Chromium hints glyphs to the pixel grid, which narrows word gaps until PDF text
+    // extraction stops seeing spaces ("thefrontend"). Unhinted text keeps true advances.
+    args: ["--font-render-hinting=none"],
+  });
   try {
     const page = await browser.newPage({
       viewport: { width: 816, height: 1056 },
