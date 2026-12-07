@@ -50,9 +50,12 @@ describe("public PDF", () => {
     let cursor = 0;
     for (const anchor of anchors) {
       const at = report.text.indexOf(anchor, cursor);
-      expect(at, `"${anchor}" should appear after position ${cursor}`).toBeGreaterThanOrEqual(
-        cursor,
-      );
+      const context = [
+        `"${anchor}" should read after position ${cursor}`,
+        `first found at ${report.text.indexOf(anchor)}`,
+        `text from ${cursor}: ${report.text.slice(cursor, cursor + 600)}`,
+      ].join("\n");
+      expect(at, context).toBeGreaterThanOrEqual(cursor);
       cursor = at;
     }
     // Page 1's sidebar comes after page 1's main column, before page 2 starts.
