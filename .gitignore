@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.DS_Store
+
+# Private details merged in at build time, never committed
+contact.local.json
+
+# Tailored versions name live applications; keep them local
+variants/*
+!variants/example.ts
